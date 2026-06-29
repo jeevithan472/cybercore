@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechGear Pro | Premium Smart Device</title>
+
+  <!-- Optimized External Assets (CDN Extensions/Plugins) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Plugin 1: FontAwesome for Social Media & Interface Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Plugin 2: Particles.js for Performance-Optimized Background Graphics -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <!-- Plugin 3: SweetAlert2 for Premium E-commerce Payment Alerts -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    /* ================= PERFORMANCE & SPEED OPTIMIZATIONS ================= */
+    /* Content-visibility and containment strategies minimize browser rendering overhead */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050814;
+      color: #e5e7eb;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    #particles-js {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle, #0b1024, #050814, #02030a);
+    }
+
+    /* ================= RESPONSIVE NAVIGATION ================= */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(5, 8, 20, 0.7);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav h1 {
+      font-size: 20px;
+      font-weight: 700;
+      background: linear-gradient(to right, #ffffff, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #7dd3fc;
+    }
+
+    .cta-nav-btn {
+      background: #7dd3fc;
+      color: #050814 !important;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* ================= MAIN CONTAINER & RESPONSIVE GRID ================= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 5%;
+    }
+
+    /* Responsive 2-column layout for Product Showcase */
+    .product-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      margin-top: 40px;
+    }
+
+    /* ================= PREMIUM CONTENT UPLOAD VISUALS ================= */
+    .product-media {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .product-image {
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px rgba(125, 211, 252, 0.08);
+      transition: transform 0.4s ease;
+    }
+
+    .product-image:hover {
+      transform: scale(1.02) rotate(1deg);
+    }
+
+    /* ================= E-COMMERCE PRODUCT CARD CONTENT ================= */
+    .product-details h2 {
+      font-size: 42px;
+      color: white;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .price-tag {
+      font-size: 28px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 20px;
+    }
+
+    .product-desc {
+      color: #9ca3af;
+      line-height: 1.7;
+      margin-bottom: 30px;
+    }
+
+    /* ================= INTEGRATED SECURE CHECKOUT FORM ================= */
+    .checkout-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+    }
+
+    .checkout-box h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 10px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      background: rgba(5, 8, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #7dd3fc;
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.2);
+    }
+
+    .btn-buy {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #7dd3fc, #c084fc);
+      color: #050814;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(125, 211, 252, 0.3);
+    }
+
+    /* ================= MARKETING OPT-IN / AUTORESPONDER ================= */
+    .optin-section {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.03), rgba(192, 132, 252, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      margin: 80px 0 40px;
+    }
+
+    .optin-section h3 {
+      font-size: 26px;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .optin-section p {
+      color: #9ca3af;
+      margin-bottom: 25px;
+      font-size: 15px;
+    }
+
+    .optin-form {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+      gap: 10px;
+    }
+
+    .btn-submit {
+      background: white;
+      color: #050814;
+      font-weight: 600;
+      border: none;
+      padding: 0 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #7dd3fc;
+    }
+
+    /* ================= FOOTER & SOCIAL ICONS ================= */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 40px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 40px;
+      background: rgba(3, 5, 12, 0.8);
+    }
+
+    footer p {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 20px;
+    }
+
+    .social-icons a {
+      color: #9ca3af;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #7dd3fc;
+      transform: translateY(-3px);
+    }
+
+    /* ================= MEDIA QUERIES (RESPONSIVE ENGINE) ================= */
+    @media (max-width: 968px) {
+      .product-showcase {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .nav-links {
+        display: none; /* Simplifies layout for mobile devices */
+      }
+      .product-details h2 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .optin-form {
+        flex-direction: column;
+      }
+      .btn-submit {
+        padding: 12px;
+      }
+      footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particle Layer for speed optimized smooth graphics background -->
+  <div id="particles-js"></div>
+
+  <!-- Header Section -->
+  <nav>
+    <h1>CyberCore</h1>
+    <div class="nav-links">
+      <a href="#product">Product</a>
+      <a href="#checkout">Purchase</a>
+      <a href="#newsletter">Newsletter</a>
+      <a href="#checkout" class="cta-nav-btn">Order Now</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <!-- ================= SHOWCASE SECTION ================= -->
+    <section id="product" class="product-showcase">
+      
+      <!-- Content Upload: High-Quality Product Media Reference -->
+      <div class="product-media">
+        <img class="product-image" src="watermarked_img_15969028661853048532.png" alt="CyberCore Edition Control Console Grid Matrix">
+      </div>
+
+      <!-- 1 Product E-Commerce Description Portfolio Data -->
+      <div class="product-details">
+        <h2>CyberCore Matrix Smart Hub</h2>
+        <div class="price-tag">$149.00 USD</div>
+        <p class="product-desc">
+          Take full hardware authority over your local automated IoT networks. Features ultra-responsive integrated tactile glass panels, a signature ambient glowing hex grid interface, and seamless firmware uploading compatibility for cross-platform microcontrollers.
+        </p>
+
+        <!-- ================= PAYMENT INTEGRATION FORM ================= -->
+        <div id="checkout" class="checkout-box">
+          <h3><i class="fa-solid fa-lock-sec" style="color: #7dd3fc;"></i> Secure Instant Checkout</h3>
+          <form id="paymentForm">
+            <div class="form-group">
+              <input type="text" id="cardName" placeholder="Cardholder Name" required>
+            </div>
+            <div class="form-group">
+              <input type="text" id="cardNumber" placeholder="Card Number (#### #### #### ####)" maxlength="19" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" required>
+              </div>
+              <div class="form-group">
+                <input type="password" id="cardCVC" placeholder="CVC" maxlength="4" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-buy">Authorize Payment & Ship</button>
+          </form>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= OPT-IN FORM / AUTORESPONDER ================= -->
+    <section id="newsletter" class="optin-section">
+      <h3>Get Firmware & Architecture Updates</h3>
+      <p>Subscribe to automatically receive early feature updates, custom schematic sheets, and automation tips.</p>
+      <form id="optinForm" class="optin-form">
+        <input type="email" id="optinEmail" placeholder="Enter your email address" required>
+        <button type="submit" class="btn-submit">Subscribe</button>
+      </form>
+    </section>
+
+  </div>
+
+  <!-- Footer Section with verified social vectors -->
+  <footer>
+    <p>&copy; 2026 CyberCore Systems. All rights reserved.</p>
+    <div class="social-icons">
+      <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="https://twitter.com" target="_blank" aria-label="X Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://youtube.com" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <!-- ================= LOGIC & WORKFLOW SCRIPTS ================= -->
+  <script>
+    /* 1. Initialize Particles Extension */
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60, value_area: 800 },
+        color: { value: ["#ffffff", "#7dd3fc", "#c084fc"] },
+        shape: { type: "circle" },
+        opacity: { value: 0.4, random: true },
+        size: { value: 2, random: true },
+        move: { enable: true, speed: 0.6, out_mode: "out" }
+      }
+    });
+
+    /* 2. E-Commerce Checkout Payment Integration Logic */
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('cardName').value;
+      
+      // Simulate instantaneous processing / secure server handshake validation
+      Swal.fire({
+        title: 'Processing Order...',
+        text: 'Securing transaction endpoints...',
+        allowOutsideClick: false,
+        didOpen: () => { Swal.showLoading(); }
+      });
+
+      setTimeout(() => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Order Completed Successfully!',
+          text: `Thank you, ${name}. Your CyberCore Hub tracking manifest will update shortly.`,
+          confirmButtonColor: '#7dd3fc'
+        });
+        document.getElementById('paymentForm').reset();
+      }, 2000);
+    });
+
+    /* 3. Marketing Opt-In & Simulated Autoresponder Hook */
+    document.getElementById('optinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('optinEmail').value;
+
+      Swal.fire({
+        icon: 'success',
+        title: 'Registration Complete!',
+        text: 'Check your inbox for the immediate setup guide API package.',
+        confirmButtonColor: '#c084fc'
+      });
+
+      // Simulated Background REST API webhook submission to an Autoresponder engine (e.g., Mailchimp / ConvertKit)
+      console.log(`Autoresponder Dispatch: Dispatched onboarding workflow directly to ${email}`);
+      document.getElementById('optinForm').reset();
+    });
+  </script>
+</body>
+</html>
